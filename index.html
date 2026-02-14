@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>كل عيد حب واحنا سوه</title>
+
+<style>
+body {
+  margin: 0;
+  height: 100vh;
+  background: linear-gradient(135deg, #ffe6f0, #ffffff);
+  font-family: Tahoma, sans-serif;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  overflow: hidden;
+}
+
+.container {
+  position: relative;
+}
+
+h2 {
+  font-size: 24px;
+  margin-bottom: 30px;
+  color: #333;
+}
+
+button {
+  padding: 12px 30px;
+  font-size: 18px;
+  border-radius: 30px;
+  border: none;
+  cursor: pointer;
+  margin: 10px;
+  transition: 0.3s ease;
+}
+
+#yes {
+  background: #ff2e63;
+  color: white;
+  transform: scale(1);
+}
+
+#no {
+  background: white;
+  border: 2px solid #ff2e63;
+  position: absolute;
+}
+
+#message {
+  margin-top: 20px;
+  font-size: 18px;
+  color: #ff2e63;
+  min-height: 25px;
+}
+
+.heart {
+  position: absolute;
+  color: #ff2e63;
+  animation: floatUp 4s linear infinite;
+  font-size: 20px;
+}
+
+@keyframes floatUp {
+  from { transform: translateY(0); opacity: 1; }
+  to { transform: translateY(-100vh); opacity: 0; }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+  <h2>كل عيد حب واحنا سوه ❤️<br>موافقة؟؟</h2>
+
+  <button id="yes" onclick="love()">YES ❤️</button>
+  <button id="no" onclick="moveNo()">لا</button>
+
+  <div id="message"></div>
+</div>
+
+<script>
+let count = 0;
+let yesScale = 1;
+
+function moveNo() {
+  const noBtn = document.getElementById("no");
+  const msg = document.getElementById("message");
+  const yesBtn = document.getElementById("yes");
+
+  count++;
+  yesScale += 0.2;
+  yesBtn.style.transform = "scale(" + yesScale + ")";
+
+  const messages = [
+    "ليش لا؟ 😢",
+    "فكري زين 😅",
+    "تره احبج 😭",
+    "خلاص ماكو لا 😂"
+  ];
+
+  if(count <= messages.length){
+    msg.innerHTML = messages[count-1];
+  }
+
+  if(count >= 4){
+    noBtn.style.display = "none";
+    return;
+  }
+
+  const x = Math.random() * (window.innerWidth - 100);
+  const y = Math.random() * (window.innerHeight - 100);
+
+  noBtn.style.left = x + "px";
+  noBtn.style.top = y + "px";
+}
+
+function love() {
+  document.body.innerHTML = "<h1 style='color:#ff2e63'>احبج أكثر من كلشي ❤️✨</h1>";
+  createHearts();
+}
+
+function createHearts() {
+  setInterval(() => {
+    const heart = document.createElement("div");
+    heart.classList.add("heart");
+    heart.innerHTML = "❤️";
+    heart.style.left = Math.random() * 100 + "vw";
+    heart.style.fontSize = (Math.random() * 20 + 15) + "px";
+    document.body.appendChild(heart);
+
+    setTimeout(() => {
+      heart.remove();
+    }, 4000);
+  }, 300);
+}
+</script>
+
+</body>
+</html>
